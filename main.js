@@ -34,14 +34,23 @@
   const phone = '996503900504';
   const message = $('#chat-link');
   const copyStatus = $('#copied');
+  const contactCopy = $('#inquiry .body-copy');
+  const defaultCopy = contactCopy.textContent;
   listen('[data-contact]', btn => {
     const name = btn.dataset.contact;
     const price = btn.closest('.rate')?.querySelector('.price').textContent;
     const selected = name ? '«' + name + '» за ' + price + ' в месяц' : '';
-    const text = name ? 'Здравствуйте! Хочу обсудить пакет ' + selected + '.' :
+    let text = name ? 'Здравствуйте! Хочу обсудить пакет ' + selected + '.' :
       'Здравствуйте! Хочу обсудить продвижение бизнеса с KULTEGIN. Помогите выбрать тариф.';
-    message.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+    contactCopy.textContent = defaultCopy;
     $('.chosen-plan').textContent = name ? 'Пакет ' + selected : '';
+    if (btn.hasAttribute('data-assistant')) {
+      const monthly = $('.addon-price').textContent.trim();
+      $('.chosen-plan').textContent = 'ИИ-ассистент — ' + monthly;
+      contactCopy.textContent = 'Услуга оплачивается отдельно от пакетов продвижения. Расскажите, где вам пишут клиенты и какие вопросы они задают чаще всего.';
+      text = 'Здравствуйте! Хочу обсудить подключение ИИ-ассистента за ' + monthly + '.';
+    }
+    message.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
     copyStatus.textContent = '';
     $('#inquiry').showModal();
   });
